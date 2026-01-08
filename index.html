@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Command Center | RollingBarge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #111111;
+            --card-bg: #161616;
+            --border-color: #2a2a2a;
+            --blue-primary: #00a8e8;
+            --blue-light: #00d4ff;
+            --blue-dark: #0077a8;
+            --blue-glow: rgba(0, 168, 232, 0.3);
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --text-light-gray: #cccccc;
+            --success: #00c853;
+            --warning: #ffc107;
+            --danger: #ff5252;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(10,10,10,0.9) 100%);
+            padding: 20px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 35px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--text-white);
+        }
+
+        .proposal-badge {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 40px 100px;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 50% 0%, rgba(0, 168, 232, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 168, 232, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 80% 50%, rgba(0, 168, 232, 0.03) 0%, transparent 25%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            color: var(--blue-primary);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            padding: 8px 20px;
+            border: 1px solid rgba(0, 168, 232, 0.3);
+            border-radius: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--text-white) 0%, var(--blue-light) 50%, var(--text-white) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-weight: 400;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            background: rgba(0, 168, 232, 0.05);
+            border: 1px solid rgba(0, 168, 232, 0.2);
+            padding: 25px 35px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue-primary);
+            box-shadow: 0 20px 40px rgba(0, 168, 232, 0.15);
+        }
+
+        .hero-stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--blue-light);
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 40px;
+        }
+
+        .section-dark {
+            background: var(--secondary-black);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 70px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--danger), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 82, 82, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+
+        .problem-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-white);
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .solution-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--blue-light);
+        }
+
+        .solution-text p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .solution-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .solution-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(0, 168, 232, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 168, 232, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .solution-feature:hover {
+            background: rgba(0, 168, 232, 0.1);
+            border-color: rgba(0, 168, 232, 0.3);
+            transform: translateX(10px);
+        }
+
+        .solution-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .solution-feature-text {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Airtable Preview */
+        .airtable-preview {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .airtable-header {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .airtable-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .airtable-dot.red { background: #ff5f57; }
+        .airtable-dot.yellow { background: #ffbd2e; }
+        .airtable-dot.green { background: #28ca42; }
+
+        .airtable-title {
+            margin-left: 15px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .airtable-tabs {
+            display: flex;
+            gap: 5px;
+            padding: 15px 20px;
+            background: #1f1f1f;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .airtable-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-gray);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .airtable-tab.active {
+            background: var(--blue-primary);
+            color: white;
+        }
+
+        .airtable-tab:hover:not(.active) {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .airtable-content {
+            padding: 20px;
+        }
+
+        .airtable-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .airtable-table th {
+            text-align: left;
+            padding: 12px 15px;
+            background: #1a1a1a;
+            color: var(--text-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .airtable-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light-gray);
+        }
+
+        .airtable-table tr:hover td {
+            background: rgba(0, 168, 232, 0.05);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-badge.submitted {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        .status-badge.late {
+            background: rgba(255, 82, 82, 0.15);
+            color: #ff5252;
+        }
+
+        .status-badge.shipped {
+            background: rgba(0, 200, 83, 0.15);
+            color: #00c853;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .days-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .days-badge.ok {
+            background: rgba(0, 200, 83, 0.1);
+            color: #00c853;
+        }
+
+        .days-badge.warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .days-badge.danger {
+            background: rgba(255, 82, 82, 0.1);
+            color: #ff5252;
+        }
+
+        /* Why Airtable Section */
+        .why-airtable {
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.05) 0%, transparent 50%);
+        }
+
+        .airtable-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .airtable-benefit {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .airtable-benefit:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue-primary);
+        }
+
+        .airtable-benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 25px;
+        }
+
+        .airtable-benefit h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .airtable-benefit p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Flow Section */
+        .flow-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .flow-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        .flow-line {
+            position: absolute;
+            left: 30px;
+            top: 60px;
+            bottom: -30px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--blue-primary), transparent);
+        }
+
+        .flow-item:last-child .flow-line {
+            display: none;
+        }
+
+        .flow-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow-content {
+            flex: 1;
+            padding-bottom: 50px;
+        }
+
+        .flow-content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .flow-content p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .flow-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 14px;
+            background: rgba(0, 168, 232, 0.1);
+            border: 1px solid rgba(0, 168, 232, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--blue-light);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: linear-gradient(180deg, var(--secondary-black) 0%, var(--primary-black) 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 45px 40px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--blue-primary);
+            background: linear-gradient(180deg, rgba(0, 168, 232, 0.08) 0%, var(--card-bg) 100%);
+        }
+
+        .pricing-card.featured::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--blue-light));
+            border-radius: 24px 24px 0 0;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+            color: white;
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-tier {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--blue-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-name {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .pricing-price {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .pricing-price span {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-gray);
+        }
+
+        .pricing-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .pricing-feature .check {
+            width: 22px;
+            height: 22px;
+            background: rgba(0, 200, 83, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pricing-feature .x {
+            width: 22px;
+            height: 22px;
+            background: rgba(255, 82, 82, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--danger);
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            opacity: 0.5;
+        }
+
+        .pricing-feature span {
+            color: var(--text-light-gray);
+        }
+
+        .pricing-feature span.disabled {
+            color: var(--text-gray);
+            opacity: 0.5;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-btn.primary {
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            color: white;
+        }
+
+        .pricing-btn.primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 168, 232, 0.3);
+        }
+
+        .pricing-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-white);
+        }
+
+        .pricing-btn.secondary:hover {
+            border-color: var(--blue-primary);
+            background: rgba(0, 168, 232, 0.1);
+        }
+
+        /* ROI Section */
+        .roi-section {
+            background: var(--secondary-black);
+        }
+
+        .roi-card {
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.1) 0%, var(--card-bg) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .roi-highlight {
+            font-size: clamp(60px, 10vw, 100px);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--blue-light), var(--blue-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .roi-label {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .roi-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .roi-item h5 {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .roi-item p {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--blue-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 40px;
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at 50% 100%, rgba(0, 168, 232, 0.1) 0%, transparent 50%),
+                var(--primary-black);
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 168, 232, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-white);
+        }
+
+        .cta-btn.secondary:hover {
+            border-color: var(--blue-primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .footer a {
+            color: var(--blue-primary);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .hero {
+                padding: 120px 20px 80px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card {
+                padding: 35px 25px;
+            }
+
+            .roi-card {
+                padding: 40px 25px;
+            }
+
+            .flow-item {
+                gap: 20px;
+            }
+
+            .flow-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .flow-line {
+                left: 25px;
+                top: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 15 Q20 5 30 15 Q40 25 50 15" stroke="#666" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M10 22 Q20 12 30 22 Q40 32 50 22" stroke="#888" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M10 29 Q20 19 30 29 Q40 39 50 29" stroke="#00a8e8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">ROLLINGBARGE.COM</span>
+            </div>
+            <div class="proposal-badge">Proposal</div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow animate">Order Management System</div>
+            <h1 class="animate delay-1">Order Command Center</h1>
+            <p class="hero-subtitle animate delay-2">One dashboard. Every order. Every 3PL. Complete visibility into your entire fulfillment operation — without logging into three different portals.</p>
+            <div class="hero-stats animate delay-3">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3→1</span>
+                    <span class="hero-stat-label">Portals to Dashboard</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">15s</span>
+                    <span class="hero-stat-label">"Where's my order?"</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">0</span>
+                    <span class="hero-stat-label">Orders Forgotten</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">The Problem Today</h2>
+            <p class="section-subtitle">Managing orders across multiple 3PLs means juggling systems, mental tracking, and reactive firefighting.</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">🔄</div>
+                    <h3>Portal Hopping</h3>
+                    <p>Logging into Ramp Systems, then Extensiv, then WebLink just to get a full picture of what's shipping when.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🧠</div>
+                    <h3>Mental Overhead</h3>
+                    <p>Tracking 15+ orders in your head. Which ones are close? Which 3PL has that bridge? When was it submitted?</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📞</div>
+                    <h3>Reactive Mode</h3>
+                    <p>Finding out about late orders when the customer calls angry — instead of catching it days earlier.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">The Solution</h2>
+            <p class="section-subtitle">A centralized command center that shows every order, flags problems automatically, and keeps 3PLs accountable.</p>
+            
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>Everything in One Place</h3>
+                    <p>Every order from every 3PL — Bold, CPM, Midwest, CH Robinson — in a single, visual dashboard. Color-coded status. One-click filters. Instant answers.</p>
+                    <div class="solution-features">
+                        <div class="solution-feature">
+                            <div class="solution-feature-icon">📊</div>
+                            <span class="solution-feature-text">Visual Kanban board — orders move through stages</span>
+                        </div>
+                        <div class="solution-feature">
+                            <div class="solution-feature-icon">🔴</div>
+                            <span class="solution-feature-text">Late orders flagged automatically in red</span>
+                        </div>
+                        <div class="solution-feature">
+                            <div class="solution-feature-icon">🔍</div>
+                            <span class="solution-feature-text">Filter by 3PL, status, date — one click</span>
+                        </div>
+                        <div class="solution-feature">
+                            <div class="solution-feature-icon">📱</div>
+                            <span class="solution-feature-text">Mobile app — check orders from anywhere</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="airtable-preview">
+                    <div class="airtable-header">
+                        <div class="airtable-dot red"></div>
+                        <div class="airtable-dot yellow"></div>
+                        <div class="airtable-dot green"></div>
+                        <span class="airtable-title">RollingBarge Orders</span>
+                    </div>
+                    <div class="airtable-tabs">
+                        <div class="airtable-tab active">All Orders</div>
+                        <div class="airtable-tab">Late Orders</div>
+                        <div class="airtable-tab">By 3PL</div>
+                        <div class="airtable-tab">This Week</div>
+                    </div>
+                    <div class="airtable-content">
+                        <table class="airtable-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>3PL</th>
+                                    <th>Status</th>
+                                    <th>Days</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1054</td>
+                                    <td>John Smith</td>
+                                    <td>TD-0408</td>
+                                    <td>Bold</td>
+                                    <td><span class="status-badge shipped"><span class="status-dot"></span>Shipped</span></td>
+                                    <td><span class="days-badge ok">—</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1055</td>
+                                    <td>Jane Doe</td>
+                                    <td>MD4-0420</td>
+                                    <td>Midwest</td>
+                                    <td><span class="status-badge submitted"><span class="status-dot"></span>Submitted</span></td>
+                                    <td><span class="days-badge ok">3 days</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1056</td>
+                                    <td>Bob Wilson</td>
+                                    <td>HD6-0632</td>
+                                    <td>CPM</td>
+                                    <td><span class="status-badge late"><span class="status-dot"></span>Late</span></td>
+                                    <td><span class="days-badge danger">8 days</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1057</td>
+                                    <td>Mary Jones</td>
+                                    <td>LD6-0628</td>
+                                    <td>Bold</td>
+                                    <td><span class="status-badge submitted"><span class="status-dot"></span>Submitted</span></td>
+                                    <td><span class="days-badge warning">4 days</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Airtable Section -->
+    <section class="section section-dark why-airtable">
+        <div class="container">
+            <h2 class="section-title">Why Airtable?</h2>
+            <p class="section-subtitle">Not a spreadsheet. A database-powered command center that's visual, fast, and actually enjoyable to use.</p>
+            
+            <div class="airtable-benefits">
+                <div class="airtable-benefit">
+                    <div class="airtable-benefit-icon">👁️</div>
+                    <h4>Multiple Views</h4>
+                    <p>Same data, different perspectives. Grid view for details. Kanban for visual tracking. Calendar for timelines. One click to switch.</p>
+                </div>
+                <div class="airtable-benefit">
+                    <div class="airtable-benefit-icon">⚡</div>
+                    <h4>Real-Time Updates</h4>
+                    <p>When n8n updates an order, you see it instantly. No refresh. No stale data. Always current.</p>
+                </div>
+                <div class="airtable-benefit">
+                    <div class="airtable-benefit-icon">🎯</div>
+                    <h4>One-Click Filters</h4>
+                    <p>"Show me late orders" — click. "Show me Bold orders" — click. No manual filtering or scrolling.</p>
+                </div>
+                <div class="airtable-benefit">
+                    <div class="airtable-benefit-icon">📱</div>
+                    <h4>Native Mobile App</h4>
+                    <p>Check order status from your phone. Clean interface, fast loading, works anywhere with signal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">From order submission to shipment, every step is tracked automatically.</p>
+            
+            <div class="flow-container">
+                <div class="flow-item">
+                    <div class="flow-icon">📦</div>
+                    <div class="flow-content">
+                        <h4>Order Submitted to 3PL</h4>
+                        <p>When an order is sent to Bold, CPM, or Midwest, a record is automatically created in your command center with all details.</p>
+                        <span class="flow-tag">Status: 🟡 Submitted</span>
+                    </div>
+                    <div class="flow-line"></div>
+                </div>
+                
+                <div class="flow-item">
+                    <div class="flow-icon">⏱️</div>
+                    <div class="flow-content">
+                        <h4>Days Waiting Tracked</h4>
+                        <p>The system automatically counts days since submission. Each 3PL has a threshold — cross it, and the order flags as late.</p>
+                        <span class="flow-tag">Auto-calculated daily</span>
+                    </div>
+                    <div class="flow-line"></div>
+                </div>
+                
+                <div class="flow-item">
+                    <div class="flow-icon">🔴</div>
+                    <div class="flow-content">
+                        <h4>Late Orders Flagged</h4>
+                        <p>When an order exceeds the threshold (5 days for most, 10 for HD Bridge), status changes to Late. Impossible to miss.</p>
+                        <span class="flow-tag">Status: 🔴 Late</span>
+                    </div>
+                    <div class="flow-line"></div>
+                </div>
+                
+                <div class="flow-item">
+                    <div class="flow-icon">🚚</div>
+                    <div class="flow-content">
+                        <h4>Ship Notification Received</h4>
+                        <p>When CPM or Midwest ships, the system captures tracking info automatically. For Bold, a quick manual entry takes 15 seconds.</p>
+                        <span class="flow-tag">Status: 🟢 Shipped</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Investment</h2>
+            <p class="section-subtitle">Choose the level of automation that fits your workflow.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-tier">Tier 1</div>
+                    <div class="pricing-name">Command Center</div>
+                    <div class="pricing-price">$5,000 <span>one-time</span></div>
+                    <p class="pricing-desc">Complete visibility into every order. You see everything — you act on it.</p>
+                    
+                    <div class="pricing-features">
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Airtable database fully configured</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Auto-populates when orders submitted</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Auto-updates when shipped (CPM/Midwest)</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Manual entry interface for Bold</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Status tracking (Submitted → Late → Shipped)</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Days waiting auto-calculated</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Multiple views (Kanban, By 3PL, Late Orders)</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Color-coded status badges</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Mobile access</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="x">✗</span>
+                            <span class="disabled">Checks every 48 hours</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="x">✗</span>
+                            <span class="disabled">No automatic 3PL emails</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="x">✗</span>
+                            <span class="disabled">No daily summary emails</span>
+                        </div>
+                    </div>
+                    
+                    <button class="pricing-btn secondary">Get Started</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Recommended</div>
+                    <div class="pricing-tier">Tier 2</div>
+                    <div class="pricing-name">Autopilot</div>
+                    <div class="pricing-price">$6,500 <span>one-time</span></div>
+                    <p class="pricing-desc">The system handles everything. You review. 3PLs stay accountable.</p>
+                    
+                    <div class="pricing-features">
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Everything in Command Center</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Checks <strong>throughout the day</strong></span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Auto-emails 3PL when order is late</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Auto-emails you daily summary</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Re-emails 3PL if no response (2 days)</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Weekly performance report</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>3PL performance tracking</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <span class="check">✓</span>
+                            <span>Historical analytics & insights</span>
+                        </div>
+                    </div>
+                    
+                    <button class="pricing-btn primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section class="section roi-section">
+        <div class="container">
+            <div class="roi-card">
+                <div class="roi-highlight">10x+</div>
+                <div class="roi-label">Return on Investment in Year One</div>
+                <p style="color: var(--text-gray); max-width: 500px; margin: 0 auto;">One-time investment. Lifetime of time saved. The system pays for itself in weeks — then keeps delivering value forever.</p>
+                
+                <div class="roi-breakdown">
+                    <div class="roi-item">
+                        <h5>Time Saved Weekly</h5>
+                        <p>4+ hours</p>
+                    </div>
+                    <div class="roi-item">
+                        <h5>Customer Inquiry Response</h5>
+                        <p>6 min → 15 sec</p>
+                    </div>
+                    <div class="roi-item">
+                        <h5>Late Orders Caught</h5>
+                        <p>Days earlier</p>
+                    </div>
+                    <div class="roi-item">
+                        <h5>Mental Overhead</h5>
+                        <p>Zero</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Take Control?</h2>
+            <p>Stop chasing orders. Start commanding them. One dashboard, complete visibility, zero mental overhead.</p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="cta-btn primary">View Pricing</a>
+                <a href="mailto:philip@kicmail.com" class="cta-btn secondary">Ask a Question</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Prepared exclusively for <strong>RollingBarge.com</strong> | <a href="mailto:philip@kicmail.com">Contact</a></p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.problem-card, .solution-feature, .airtable-benefit, .flow-item, .pricing-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Interactive table rows
+        document.querySelectorAll('.airtable-table tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.2s ease';
+            });
+        });
+
+        // Tab switching in Airtable preview
+        document.querySelectorAll('.airtable-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.airtable-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Pricing button interactions
+        document.querySelectorAll('.pricing-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tier = this.closest('.pricing-card').querySelector('.pricing-name').textContent;
+                const price = this.closest('.pricing-card').querySelector('.pricing-price').textContent.trim().split(' ')[0];
+                alert(`Great choice! To get started with ${tier} (${price}), please reply to this proposal or contact us directly.`);
+            });
+        });
+    </script>
+</body>
+</html>
